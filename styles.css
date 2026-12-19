@@ -20,3 +20,6 @@ dialog{width:min(1120px,calc(100% - 32px));max-height:94vh;max-height:94dvh;bord
 
 /* Tighten the Flatpack build photos while retaining original images on click. */
 .gallery .image-view:is([data-media="flatpack-joiners.webp"],[data-media="flatpack-assembly.webp"]){max-width:461px;margin-inline:auto;aspect-ratio:461/620}.gallery .image-view:is([data-media="flatpack-joiners.webp"],[data-media="flatpack-assembly.webp"]) img{width:100%;height:100%;max-height:none;object-fit:cover}.gallery .image-view[data-media="flatpack-joiners.webp"] img{object-position:center 65%}.gallery .image-view[data-media="flatpack-assembly.webp"] img{object-position:center 35%}
+
+/* Mobile: show the Swarm photo only in its project card. */
+@media(max-width:700px){.hero-left{display:none}}
