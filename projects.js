@@ -14,7 +14,7 @@ const projects = [
       "Developed the airframe CAD assembly around the motor mounting geometry, central electronics envelope, battery retention, and landing structure. Integrated the perimeter frame and diagonal members into a single braced layout.",
       "Prepared physical 3D-printed frame prototypes to evaluate component fit and assembly access before integrating the motors, propellers, battery, and flight-control hardware.",
       "Performed modal analysis in Fusion 360 to compare vibration modes and identify flexible regions of the airframe. Reviewed landing-leg motion at approximately 166 Hz and perimeter flexure at approximately 232 Hz.",
-      "Explored alternative frame geometry using generative design, defining preserved and obstacle regions around mounting interfaces and comparing the predicted mass, displacement, and safety factor of candidate outcomes.",
+      "Ran generative design studies in Fusion 360 by defining the structural regions to retain at the center and motor mounts, reserving space for propellers and hardware, and specifying modeled loads. Compared candidate geometries by predicted mass, displacement, stress distribution, and safety factor to evaluate how efficiently each layout carried loads.",
       "Worked on flight-controller configuration, hardware integration, and tuning through Blackbox logs as part of the Swarm team’s synchronized-flight development."
     ],
     "result": "Manufactured and flight-tested the current custom airframe for the NSDS coordinated drone show platform.",
@@ -51,17 +51,17 @@ const projects = [
       [
         "drone-modal-8.png",
         "Mode 8 | 232.452 Hz",
-        "This mode is dominated by flexure of the perimeter frame instead of the landing legs. Comparing the two mode shapes helps identify where changes to bracing or local stiffness are most useful. The displacement scale is normalized, not a measured flight deflection."
+        "Perimeter flexure dominates this simulated mode rather than motion of the landing legs. Comparing the two mode shapes identifies where the frame is most flexible and informs bracing and stiffness decisions."
       ],
       [
         "drone-generative-constraints.png",
-        "Generative design constraints",
-        "Obstacle geometry preserves the component envelope and propeller clearance while allowing the solver to remove material in the remaining design space. Comparing four outcomes helps evaluate geometry without sacrificing integration requirements."
+        "Generative design setup",
+        "Defined preserve geometry at critical mounting interfaces and obstacle geometry around the propellers, electronics, and other required clearances. The solver used these constraints and modeled loading to generate load-bearing structures within the available space, keeping the proposed geometry compatible with the rest of the aircraft."
       ],
       [
         "drone-generative-outcomes.png",
-        "Generative design trade study",
-        "Compared generative design candidates using predicted mass, maximum displacement, and safety factor to evaluate structural efficiency and identify the tradeoffs between weight and strength."
+        "Generative design outcomes",
+        "Compared four carbon-fiber-filled PA12 candidate geometries. The solver produced different arrangements of bracing and material removal, concentrating material along predicted load paths. Evaluated predicted mass, maximum displacement, stress distribution, and safety factor together to understand the relationship between frame weight, stiffness, and structural performance."
       ]
     ],
     "summary": "Custom quadcopter airframe for synchronized autonomous drone flight, developed through CAD, structural analysis, and physical prototyping."
@@ -76,14 +76,14 @@ const projects = [
       "controls"
     ],
     "image": "astro-arctos.webp",
-    "intro": "Purdue Space Program Astrobotics is developing a custom 7-DOF robotic arm for space-like manipulation tasks. I contributed to the construction of an open-source ARCTOS arm as a physical development platform and designed and fabricated a dedicated test stand for basic pick-and-place operations. The stand provides a consistent workspace for evaluating manipulation and developing test sequences on the assembled arm. I also completed a separate introductory PCB design project in Altium Designer.",
+    "intro": "As part of Purdue Space Program Astrobotics, I 3D printed several mechanical components and assembled the open-source ARCTOS robotic arm as a development platform for the team's custom 7-DOF arm for space-like conditions. I designed and fabricated a dedicated test stand for pick-and-place operations, providing defined object positions within the arm's workspace. Over the summer, I participated in Purdue Space Program Summer Projects (PSPSP), where I designed a light-sensitive PCB in Altium Designer.",
     "contrib": [
-      "Contributed to constructing the open-source ARCTOS arm, bringing the existing mechanical design into a physical assembly with articulated joints, actuators, and a gripper.",
+      "3D printed several components and assembled the open-source ARCTOS arm, integrating printed structures and joint hardware into the physical robotic arm.",
       "Designed a dedicated pick-and-place test stand in CAD, locating the reference fixture within the robotic arm’s workspace and designing a common base for the arm and test fixture.",
       "Manufactured the test stand, providing defined object placement locations so repeated manipulation trials can use the same reference geometry rather than an improvised workspace.",
-      "Designed a light-sensitive night-light PCB in Altium Designer, including schematic development, component selection, trace routing, and board layout. Completed electrical and manufacturing rule checks."
+      "Designed a light-sensitive night-light PCB during Purdue Space Program Summer Projects (PSPSP) in Altium Designer. Created the schematic, selected components, routed traces, and completed electrical and manufacturing rule checks."
     ],
-    "result": "Completed the ARCTOS arm assembly and fabricated the custom pick-and-place test stand. Completed the night-light PCB design and passed electrical and manufacturing rule checks in Altium.",
+    "result": "3D printed and assembled ARCTOS components and fabricated a dedicated pick-and-place test stand. Completed the PSPSP night-light PCB design and rule checks in Altium Designer.",
     "tools": [
       "ARCTOS",
       "Fusion 360",
@@ -95,7 +95,7 @@ const projects = [
       [
         "astro-arctos.webp",
         "ARCTOS open-source arm assembly",
-        "The open-source ARCTOS assembly provides a physical platform for mechanical integration, manipulation, and test development supporting the team’s custom 7-DOF arm design for space-like conditions."
+        "3D printed and assembled mechanical components for the ARCTOS arm. Its articulated joints and gripper provide a physical development platform for evaluating robotic manipulation and integration approaches for the team’s custom 7-DOF arm."
       ],
       [
         "astro-test-stand.png",
@@ -104,13 +104,13 @@ const projects = [
       ],
       [
         "astro-pcb-layout.png",
-        "PCB routing and verification",
-        "Designed a compact light-sensitive circuit that switches an LED based on ambient light level. Completed component placement, routing, and electrical and manufacturing rule checks in Altium."
+        "PSPSP PCB layout",
+        "Designed the night-light circuit during Purdue Space Program Summer Projects. The routing connects the light-sensing input and switching circuit to the LED output; schematic and board rule checks verified the digital design."
       ],
       [
         "astro-pcb-render.png",
-        "PCB 3D design preview",
-        "The 3D PCB model supports digital verification of component placement, polarity markings, and mechanical clearance alongside electrical and manufacturing rule checks."
+        "PSPSP PCB 3D preview",
+        "Reviewed the board in 3D to verify component placement, orientation, and mechanical clearance before manufacture. The circuit switches an LED based on ambient light level."
       ]
     ],
     "summary": "Open-source ARCTOS arm assembly and custom pick-and-place test stand for Purdue Space Program Astrobotics."
@@ -175,7 +175,7 @@ const projects = [
       "Assembled the cantilever printer frame, linear motion hardware, heated bed, extruder, and electronics into a compact printer with configured 120 mm travel limits.",
       "Configured Klipper on a Raspberry Pi with a BTT SKR Pico controller, including Moonraker and Mainsail for motion control, configuration, and printer access.",
       "Integrated the Klicky probe and calibrated a 3 × 3 bed mesh to compensate for bed-height variation. Identified X-axis sag during probing, highlighting the importance of the joiner and cantilever stiffness.",
-      "Used an ADXL345 accelerometer to measure the X and Y frequency responses and configured axis-specific input shaping rather than applying the same vibration compensation to both axes.",
+      "Measured X- and Y-axis resonance responses with an ADXL345 accelerometer and calibrated Klipper input shaping for each axis. Used the measured vibration response to balance ringing reduction against motion smoothing and acceleration.",
       "Set up Tailscale remote access and a local Wi-Fi access point for printer control across different network environments."
     ],
     "result": "Completed mechanical assembly, Klipper integration, automatic bed probing, axis-specific input-shaper calibration, and remote printer access.",
@@ -208,12 +208,12 @@ const projects = [
       [
         "shaper-x.png",
         "X-axis resonance and input shaping",
-        "An ADXL345 measured a dominant response around 50 Hz. Klipper recommended 3HUMP_EI at 80 Hz, with estimated residual vibration of 3.1%. The tradeoff is vibration suppression versus additional smoothing and acceleration limits."
+        "Measured toolhead vibration using an ADXL345 accelerometer. Input shaping modifies acceleration commands to counter structural resonance, reducing ringing after abrupt direction changes. Compared the predicted suppression and smoothing of different shapers to calibrate the X axis."
       ],
       [
         "shaper-y.png",
         "Y-axis resonance and input shaping",
-        "The Y-axis frequency response has a dominant peak near 16 Hz and differs substantially from the X-axis. Klipper recommended 2HUMP_EI at 39 Hz, demonstrating why each axis needs its own resonance calibration rather than one shared shaper."
+        "The moving bed has different vibration characteristics from the cantilevered X axis. Calibrating each axis independently accounts for differences in moving mass and stiffness and helps reduce ringing without unnecessarily limiting acceleration."
       ]
     ],
     "summary": "Modified the open-source Flatpack printer with redesigned joiners, Klipper motion control, probing, and resonance calibration."
@@ -226,16 +226,17 @@ const projects = [
       "aerospace",
       "controls"
     ],
-    "image": "fpv-collection.webp",
-    "intro": "I built and configured several FPV aircraft, including custom 5-inch and 3.5-inch freestyle quadcopters. Building individual aircraft from sourced components allowed me to compare differences in motor and propeller selection, battery size, frame layout, mass distribution, and flight response. The work combines mechanical packaging, electrical assembly, flight-controller configuration, and flight testing. I also regularly practice drone racing in simulators and in real flight.",
+    "image": "fpv-collection-angle.webp",
+    "intro": "I built two 5-inch FPV drones, one for freestyle and one for racing, and a 3.5-inch FPV drone from individual components. Each build involved selecting compatible propulsion and flight electronics, assembling the frame, soldering connections, configuring the flight controller, and tuning the aircraft through flight tests. I also used an FPV drone to test radio link quality for Purdue's Aerospace and Electronic Systems Society (AESS) custom radio.",
     "contrib": [
-      "Selected compatible motors, propellers, ESCs, flight controllers, batteries, and radio components for multiple frame sizes, balancing component compatibility, available space, and aircraft performance.",
+      "Selected compatible motors, propellers, ESCs, flight controllers, batteries, and radio components for two 5-inch drones and a 3.5-inch drone. Matched components to the frame size and intended flight characteristics.",
       "Assembled the carbon-fiber frames and flight stacks, mounted the motors and electronics, and soldered power and signal connections to integrate each aircraft.",
       "Configured flight-controller firmware and radio systems, including the settings needed for stable operation and pilot control.",
       "Used flight testing and PID tuning to refine aircraft response, evaluating the balance between agility and oscillation rather than relying only on component specifications.",
+      "Used an FPV drone to test the radio link quality of a custom radio developed by Purdue's Aerospace and Electronic Systems Society (AESS).",
       "Practiced racing both in simulation and in actual flight to improve control consistency and lap times."
     ],
-    "result": "Built and flight-tested 5-inch and 3.5-inch FPV drones for freestyle and racing, including aircraft capable of speeds exceeding 80 mph.",
+    "result": "Built and flight-tested two 5-inch FPV drones (freestyle and racing) and one 3.5-inch FPV drone, including aircraft capable of speeds exceeding 80 mph.",
     "tools": [
       "Betaflight",
       "Flight controllers",
@@ -246,37 +247,29 @@ const projects = [
     ],
     "gallery": [
       [
-        "fpv-collection.webp",
-        "FPV aircraft across scales",
-        "The 5-inch and 3.5-inch builds illustrate the tradeoff between available thrust, inertia, battery capacity, and agility. Component selection and tuning differ with aircraft size and expected flight behavior."
-      ],
-      [
         "fpv-collection-angle.webp",
-        "Airframe comparison",
-        "The smaller ducted aircraft and larger open-propeller configurations have different thrust characteristics and protection requirements. Comparing the layouts illustrates packaging and mass-distribution constraints across airframe sizes."
+        "Freestyle and racing builds",
+        "Built two 5-inch drones, one configured for freestyle and one for racing, alongside a 3.5-inch drone. Different frame sizes and flight applications informed propulsion selection, packaging, mass distribution, and tuning."
       ],
       [
         "fpv-electronics.webp",
-        "Flight electronics integration",
-        "Battery retention, flight-stack placement, and cable routing affect mass distribution and the reliability of the electronics under vibration. I integrated the ESC, flight controller, motors, and radio system within a compact frame."
-      ],
-      [
-        "fpv-side.webp",
-        "Component clearance and mass distribution",
-        "The side profile helps assess battery placement relative to the frame center and the clearance between electronics and propellers. These mechanical constraints are important before flight-controller tuning."
-      ],
-      [
-        "fpv.png",
-        "Custom freestyle drone",
-        "Motor, propeller, battery, and ESC selection must be matched to the airframe and required thrust. Flight testing and PID tuning help balance responsiveness against oscillations and motor heating."
-      ],
-      [
-        "fpv-build.png",
-        "Flight stack and frame integration",
-        "The electronics layout balances serviceability and protection against added weight. Soldering, firmware configuration, and subsequent flight testing complete the mechanical and electrical integration."
+        "AESS custom radio link testing",
+        "Used this FPV aircraft to test radio link quality for Purdue Aerospace and Electronic Systems Society (AESS). The drone provides a mobile test platform for evaluating the custom radio link under real-world operating conditions."
       ]
     ],
-    "summary": "Custom 5-inch and 3.5-inch FPV drones built from individual components, configured and flight-tested for freestyle and racing."
+    "summary": "Two custom 5-inch FPV drones for freestyle and racing, a 3.5-inch build, and radio link testing for Purdue AESS.",
+    "videos": [
+      [
+        "fpv-freestyle.mp4",
+        "FPV freestyle flight",
+        "Onboard flight footage demonstrating freestyle maneuvers and aircraft response."
+      ],
+      [
+        "fpv-racing.mp4",
+        "FPV race course",
+        "Onboard footage navigating race gates and directional changes on a marked course."
+      ]
+    ]
   },
   {
     "id": "tennis",
@@ -328,12 +321,12 @@ const projects = [
       "controls"
     ],
     "image": "frc.png",
-    "intro": "I served as president of Gryphon Robotics, FIRST Robotics Competition Team 5549, during high school. I led a team of more than 50 members across mechanical design, CAD, electrical, and programming, coordinating the development of a competition robot from initial concepts through manufacturing, integration, and competition testing. Alongside team leadership, I contributed to CAD and structural analysis, fabrication, and robot control software.",
+    "intro": "I served as president of Gryphon Robotics, FIRST Robotics Competition Team 5549, during high school. I led a team of more than 50 members across mechanical design, CAD, electrical, and programming, coordinating the development of a competition robot from initial concepts through manufacturing, integration, and competition testing. Alongside team leadership, I worked on CAD, structural analysis, component fabrication, and robot control software.",
     "contrib": [
       "Led a 50+ member multidisciplinary robotics team, coordinating mechanical, CAD, electrical, and programming work across the design and build season.",
       "Managed subsystem schedules, deadlines, and design reviews for the drivetrain, intake, scoring mechanisms, and autonomous systems.",
-      "Contributed to the Onshape robot assembly and structural evaluations using FEA, working with the manufacturing team to integrate developed components.",
-      "Contributed to closed-loop controls and autonomous trajectory tracking using Java and WPILib, coordinating software with the electrical and mechanical systems.",
+      "Modeled robot components in Onshape, evaluated structural performance using FEA, and coordinated component integration with the manufacturing team.",
+      "Developed closed-loop controls and autonomous trajectory tracking using Java and WPILib, coordinating software with electrical and mechanical systems.",
       "Introduced structured task management, technical documentation, and iterative design reviews to improve coordination and reduce integration conflicts between subteams."
     ],
     "result": "The team achieved a third-place division finish at the FIRST Championship.",
